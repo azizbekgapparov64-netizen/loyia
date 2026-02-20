@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Eco‑Smart · premium tabiat kundaligi</title>
+    <!-- Google Fonts – sof professional -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <style>
+        /* ----- CSS variables (light default) ----- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        :root {
+            --bg-gradient: linear-gradient(145deg, #f0f9f0 0%, #e4f2e0 100%);
+            --surface: rgba(255, 255, 255, 0.7);
+            --surface-solid: #ffffff;
+            --text-primary: #0b3b2c;
+            --text-secondary: #2b5e4a;
+            --accent: #1f8b6b;
+            --accent-soft: #a2ddc7;
+            --card-bg: rgba(255, 255, 255, 0.6);
+            --shadow: 0 20px 40px -12px rgba(18, 83, 63, 0.2);
+            --border-light: 1px solid rgba(70, 140, 110, 0.15);
+            --icon-filter: none;
+            --navbar-bg: rgba(255, 255, 255, 0.75);
+            --hamburger-color: #1f8b6b;
+            --transition: all 0.25s ease;
+            --theme-toggle-bg: rgba(100, 150, 120, 0.25);
+            --theme-icon-color: #0b3b2c;
+        }
+
+        body.dark {
+            --bg-gradient: linear-gradient(145deg, #0f241d 0%, #1a3a2e 100%);
+            --surface: rgba(25, 45, 38, 0.8);
+            --surface-solid: #203b30;
+            --text-primary: #e2f0e8;
+            --text-secondary: #bde0d2;
+            --accent: #34c29b;
+            --accent-soft: #267a62;
+            --card-bg: rgba(30, 55, 45, 0.7);
+            --shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.6);
+            --border-light: 1px solid rgba(100, 170, 140, 0.2);
+            --icon-filter: brightness(0.95);
+            --navbar-bg: rgba(20, 40, 33, 0.92);
+            --hamburger-color: #bde0d2;
+            --theme-toggle-bg: rgba(52, 194, 155, 0.25);
+            --theme-icon-color: #e2f0e8;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            color: var(--text-primary);
+            min-height: 100vh;
+            transition: background 0.4s ease, color 0.3s ease;
+            backdrop-filter: blur(2px);
+            line-height: 1.5;
+            font-weight: 400;
+        }
+
+        /* ----- glass morphism & premium sokinlik ----- */
+        .glass-card {
+            background: var(--surface);
+            backdrop-filter: blur(12px) saturate(180%);
+            -webkit-backdrop-filter: blur(12px) saturate(180%);
+            border-radius: 32px;
+            border: var(--border-light);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 1.2rem 1.5rem 3rem;
+        }
+
+        /* ----- navbar premium (glass + animatsiya) ----- */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--navbar-bg);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-radius: 100px;
+            padding: 0.7rem 1.8rem;
+            margin-bottom: 2rem;
+            border: var(--border-light);
+            box-shadow: 0 8px 20px -10px rgba(0,40,20,0.15);
+            position: relative;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.8rem;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #1f8b6b, #75c9a3);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-item {
+            list-style: none;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            font-weight: 550;
+            color: var(--text-primary);
+            padding: 0.5rem 1rem;
+            border-radius: 40px;
+            transition: var(--transition);
+            background: transparent;
+            white-space: nowrap;
+        }
+
+        .nav-link:hover {
+            background: var(--accent-soft);
+            color: #022c1c;
+        }
+
+        .nav-link.active {
+            background: var(--accent);
+            color: white;
+            box-shadow: 0 4px 10px rgba(28, 128, 90, 0.4);
+        }
+
+        /* dark mode toggle - yaxshilangan dizayn */
+        .theme-toggle {
+            background: var(--theme-toggle-bg);
+            border: 2px solid var(--accent);
+            border-radius: 60px;
+            width: 60px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 6px;
+            cursor: pointer;
+            backdrop-filter: blur(5px);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .theme-toggle span {
+            font-size: 1.2rem;
+            line-height: 1;
+            z-index: 2;
+            transition: transform 0.3s ease;
+            color: var(--theme-icon-color);
+        }
+
+        .theme-toggle::before {
+            content: '';
+            position: absolute;
+            width: 26px;
+            height: 26px;
+            background: var(--accent);
+            border-radius: 50%;
+            left: 2px;
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        body.dark .theme-toggle::before {
+            transform: translateX(28px);
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 15px var(--accent);
+        }
+
+        /* hamburger (mobil) */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            background: transparent;
+            border: none;
+            padding: 10px;
+            z-index: 1001;
+            border-radius: 50%;
+            transition: background 0.2s;
+        }
+
+        .hamburger:hover {
+            background: var(--accent-soft);
+        }
+
+        .hamburger span {
+            width: 28px;
+            height: 3px;
+            background: var(--hamburger-color);
+            margin: 3px 0;
+            border-radius: 6px;
+            transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .hamburger.open span:nth-child(1) {
+            transform: rotate(45deg) translate(8px, 8px);
+        }
+
+        .hamburger.open span:nth-child(2) {
+            opacity: 0;
+            transform: translateX(-10px);
+        }
+
+        .hamburger.open span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        /* main content panels */
+        .page {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+        .page.active-page {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            0% { opacity: 0.5; transform: translateY(5px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        /* dashboard cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            padding: 1.8rem 1rem;
+            border-radius: 28px;
+            text-align: center;
+            border: var(--border-light);
+            box-shadow: 0 8px 20px -8px rgba(21, 87, 60, 0.2);
+        }
+
+        .stat-value {
+            font-size: 3.2rem;
+            font-weight: 700;
+            color: var(--accent);
+            line-height: 1.2;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-secondary);
+        }
+
+        .button-primary {
+            background: var(--accent);
+            border: none;
+            color: white;
+            padding: 0.9rem 2.2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.2rem;
+            cursor: pointer;
+            box-shadow: 0 10px 18px -8px #0a513b;
+            transition: all 0.2s;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        .button-primary:hover {
+            background: #116b51;
+            transform: scale(1.02);
+        }
+
+        /* profile section */
+        .profile-header {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+        .avatar-large {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: var(--accent-soft);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.2rem;
+            border: 4px solid var(--accent);
+        }
+        .login-section {
+            background: var(--card-bg);
+            border-radius: 48px;
+            padding: 1.8rem;
+        }
+
+        /* image grid */
+        .image-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.8rem;
+            margin-top: 2rem;
+        }
+
+        .image-card {
+            background: var(--surface-solid);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.2s, box-shadow 0.3s;
+            border: var(--border-light);
+            backdrop-filter: blur(4px);
+        }
+        .image-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 28px 40px -12px black;
+        }
+
+        .image-card img {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            background: #dbdbdb;
+        }
+
+        .image-details {
+            padding: 1rem 1rem 1.2rem;
+        }
+        .image-details p {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin: 6px 0;
+        }
+
+        .badge-points {
+            background: var(--accent);
+            color: white;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 50px;
+            display: inline-block;
+            font-size: 0.9rem;
+        }
+
+        /* preview + loader */
+        .preview-box {
+            margin: 2rem 0;
+            max-width: 400px;
+            border-radius: 32px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        .preview-box img {
+            width: 100%;
+            display: block;
+        }
+
+        /* animatsiya ball */
+        .pop-animation {
+            animation: numberPop 0.25s cubic-bezier(0.2, 1.3, 0.8, 1);
+        }
+        @keyframes numberPop {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.3); color: #f0b37b; }
+            100% { transform: scale(1); }
+        }
+
+        /* hamburger mobil - yaxshilangan orqa fon */
+        @media (max-width: 640px) {
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-menu {
+                position: fixed;
+                top: 90px;
+                left: 1.5rem;
+                right: 1.5rem;
+                background: var(--navbar-bg);
+                backdrop-filter: blur(20px);
+                -webkit-backdrop-filter: blur(20px);
+                flex-direction: column;
+                gap: 0.8rem;
+                padding: 2rem 1rem;
+                border-radius: 40px;
+                border: 2px solid var(--accent);
+                box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.4);
+                display: none;
+                z-index: 999;
+                opacity: 0;
+                transform: translateY(-20px);
+                transition: opacity 0.3s ease, transform 0.3s ease;
+                max-height: 70vh;
+                overflow-y: auto;
+            }
+
+            .nav-menu.open {
+                display: flex;
+                opacity: 1;
+                transform: translateY(0);
+                animation: slideDown 0.3s ease;
+            }
+
+            @keyframes slideDown {
+                from {
+                    opacity: 0;
+                    transform: translateY(-20px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+
+            .nav-menu .nav-item {
+                width: 100%;
+                text-align: center;
+            }
+
+            .nav-menu .nav-link {
+                display: block;
+                padding: 1rem;
+                font-size: 1.1rem;
+                background: var(--card-bg);
+                border-radius: 60px;
+                width: 100%;
+            }
+
+            .nav-menu .theme-toggle {
+                margin: 0.5rem auto;
+                width: 80px;
+                height: 40px;
+            }
+
+            .nav-menu .theme-toggle::before {
+                width: 32px;
+                height: 32px;
+            }
+
+            body.dark .nav-menu .theme-toggle::before {
+                transform: translateX(38px);
+            }
+
+            .navbar {
+                padding: 0.6rem 1.2rem;
+                position: sticky;
+                top: 1rem;
+                z-index: 1000;
+            }
+        }
+
+        /* geolocation warning */
+        .geo-warning {
+            color: #d13b3b;
+            background: rgba(255,220,220,0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+            border: 1px solid #d13b3b40;
+            margin: 0.5rem 0;
+        }
+
+        footer {
+            margin-top: 4rem;
+            text-align: center;
+            opacity: 0.7;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <!-- premium navbar + theme + hamburger -->
+    <nav class="navbar glass-card">
+        <div class="logo">🌿 Eco‑Smart</div>
+        <button class="hamburger" id="hamburgerBtn" aria-label="menu">
+            <span></span><span></span><span></span>
+        </button>
+        <ul class="nav-menu" id="navMenu">
+            <li class="nav-item"><a href="#" class="nav-link active" data-page="dashboard">🏠 Dashboard</a></li>
+            <li class="nav-item"><a href="#" class="nav-link" data-page="profile">👤 Profil</a></li>
+            <li class="nav-item"><a href="#" class="nav-link" data-page="upload">📤 Yuklash</a></li>
+            <li class="nav-item">
+                <button class="theme-toggle" id="themeToggle" title="kun/tun">
+                    <span>☀️</span><span>🌙</span>
+                </button>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- DASHBOARD PAGE -->
+    <section id="dashboard" class="page active-page">
+        <div class="glass-card" style="padding: 2rem;">
+            <h1 style="font-weight: 600; font-size: 2.2rem;">🌱 Ekologik kuzatuv</h1>
+            <p style="color: var(--text-secondary);">Sizning tabiatga qo‘shgan hissangiz</p>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card"><div class="stat-value" id="totalPoints">0</div><div class="stat-label">jami ball</div></div>
+            <div class="stat-card"><div class="stat-value" id="totalImages">0</div><div class="stat-label">yuklangan rasmlar</div></div>
+            <div class="stat-card"><div class="stat-value" id="userNameDisplay">—</div><div class="stat-label">foydalanuvchi</div></div>
+        </div>
+
+        <div style="background: var(--card-bg); border-radius: 36px; padding: 1.8rem;">
+            <h3 style="margin-bottom: 1rem;">🗺️ oxirgi geolokatsiya</h3>
+            <div id="geoLocationInfo" style="font-family: monospace;">Hozircha nomaʼlum</div>
+        </div>
+    </section>
+
+    <!-- PROFILE PAGE -->
+    <section id="profile" class="page">
+        <div class="profile-header">
+            <div class="avatar-large">👤</div>
+            <div style="flex:1">
+                <h2 id="profileName">Ism</h2>
+                <p id="profileStats">0 ball · 0 ta rasm</p>
+            </div>
+            <div class="login-section glass-card">
+                <input type="text" id="loginNameInput" placeholder="Ismingiz" value="EcoWarrior" style="padding: 0.8rem; border-radius: 40px; border: 1px solid var(--accent); background: var(--surface); color: var(--text-primary);">
+                <button class="button-primary" id="saveLoginBtn" style="margin-left: 1rem;">Saqlash</button>
+            </div>
+        </div>
+
+        <h3 style="margin: 2rem 0 0.5rem;">🖼️ Rasm tarixi</h3>
+        <div id="imageHistoryGrid" class="image-grid">
+            <!-- dynamic cards from localStorage -->
+        </div>
+    </section>
+
+    <!-- UPLOAD PAGE -->
+    <section id="upload" class="page">
+        <div class="glass-card" style="padding: 2.5rem; max-width: 700px;">
+            <h2 style="margin-bottom: 1.5rem;">Yangi rasm yuklash</h2>
+            <div id="geoMessage" class="geo-warning">🌍 Joylashuv olinmoqda...</div>
+
+            <input type="file" id="imageUpload" accept="image/*" style="margin: 1.5rem 0; padding: 0.8rem; background: var(--surface); border-radius: 40px; color: var(--text-primary);">
+            <div id="previewContainer" class="preview-box" style="display: none;"></div>
+
+            <button class="button-primary" id="confirmUploadBtn">✅ Rasmni yuklash va ball olish</button>
+            <p id="uploadStatus" style="margin-top:1rem;"></p>
+        </div>
+    </section>
+
+    <footer>© Eco-Smart · investor darajasi</footer>
+</div>
+
+<script>
+    (function() {
+        // ---------- SOF GLOBAL LAR (minimal) ----------
+        let currentUser = "EcoWarrior";
+        let userPoints = 0;
+        let userImages = [];       // array { base64, date, lat, lon, points }
+        let currentLocation = { lat: null, lon: null, error: null };
+        let theme = 'light';       // localStorage da saqlanadi
+
+        // ---------- DOM REFERENCES ----------
+        const dashboardPage = document.getElementById('dashboard');
+        const profilePage = document.getElementById('profile');
+        const uploadPage = document.getElementById('upload');
+        const navLinks = document.querySelectorAll('.nav-link[data-page]');
+        const totalPointsSpan = document.getElementById('totalPoints');
+        const totalImagesSpan = document.getElementById('totalImages');
+        const userNameDisplay = document.getElementById('userNameDisplay');
+        const profileNameH2 = document.getElementById('profileName');
+        const profileStats = document.getElementById('profileStats');
+        const geoLocationInfo = document.getElementById('geoLocationInfo');
+        const imageHistoryGrid = document.getElementById('imageHistoryGrid');
+        const loginNameInput = document.getElementById('loginNameInput');
+        const saveLoginBtn = document.getElementById('saveLoginBtn');
+        const themeToggle = document.getElementById('themeToggle');
+        const hamburgerBtn = document.getElementById('hamburgerBtn');
+        const navMenu = document.getElementById('navMenu');
+        const imageUpload = document.getElementById('imageUpload');
+        const previewContainer = document.getElementById('previewContainer');
+        const confirmUploadBtn = document.getElementById('confirmUploadBtn');
+        const geoMessage = document.getElementById('geoMessage');
+        const uploadStatus = document.getElementById('uploadStatus');
+
+        // ---------- LOAD / SAVE LOCALSTORAGE ----------
+        function loadStorage() {
+            try {
+                const savedUser = localStorage.getItem('ecoSavedUser');
+                if (savedUser) currentUser = savedUser;
+
+                const savedPoints = localStorage.getItem('ecoPoints');
+                if (savedPoints) userPoints = parseInt(savedPoints, 10) || 0;
+
+                const savedImages = localStorage.getItem('ecoImages');
+                if (savedImages) userImages = JSON.parse(savedImages);
+
+                const savedTheme = localStorage.getItem('ecoTheme');
+                if (savedTheme === 'dark' || savedTheme === 'light') theme = savedTheme;
+            } catch (e) {}
+        }
+
+        function saveAll() {
+            localStorage.setItem('ecoSavedUser', currentUser);
+            localStorage.setItem('ecoPoints', userPoints.toString());
+            localStorage.setItem('ecoImages', JSON.stringify(userImages));
+            localStorage.setItem('ecoTheme', theme);
+        }
+
+        // ---------- THEME (yaxshilangan) ----------
+        function applyTheme() {
+            if (theme === 'dark') {
+                document.body.classList.add('dark');
+            } else {
+                document.body.classList.remove('dark');
+            }
+        }
+
+        themeToggle.addEventListener('click', () => {
+            theme = theme === 'light' ? 'dark' : 'light';
+            applyTheme();
+            saveAll();
+        });
+
+        // ---------- GEOLOCATION (har safar yuklashdan oldin) ----------
+        function fetchLocationAndShow() {
+            geoMessage.innerText = "🌍 Joylashuv so‘ralmoqda...";
+            if (!navigator.geolocation) {
+                currentLocation.error = "Geolokatsiya qo‘llab-quvvatlanmaydi";
+                geoMessage.innerText = "❌ " + currentLocation.error;
+                return;
+            }
+            navigator.geolocation.getCurrentPosition(
+                (pos) => {
+                    currentLocation = {
+                        lat: pos.coords.latitude.toFixed(5),
+                        lon: pos.coords.longitude.toFixed(5),
+                        error: null
+                    };
+                    geoMessage.innerText = `✅ Joylashuv: ${currentLocation.lat}, ${currentLocation.lon}`;
+                    updateGeoInfo();
+                },
+                (err) => {
+                    currentLocation.error = "Ruxsat berilmadi yoki xatolik";
+                    geoMessage.innerText = "❌ " + currentLocation.error;
+                    updateGeoInfo();
+                }
+            );
+        }
+
+        function updateGeoInfo() {
+            if (currentLocation.lat && currentLocation.lon) {
+                geoLocationInfo.innerText = `kenglik: ${currentLocation.lat}, uzunlik: ${currentLocation.lon}`;
+            } else {
+                geoLocationInfo.innerText = currentLocation.error || 'Geolokatsiya yo‘q';
+            }
+        }
+
+        // ---------- UI DASHBOARD UPDATE ----------
+        function refreshUI() {
+            totalPointsSpan.innerText = userPoints;
+            totalImagesSpan.innerText = userImages.length;
+            userNameDisplay.innerText = currentUser;
+            profileNameH2.innerText = currentUser;
+            profileStats.innerText = `${userPoints} ball · ${userImages.length} ta rasm`;
+
+            updateGeoInfo();
+            renderImageGrid();
+        }
+
+        // ball animatsiyasi
+        function animatePoints() {
+            totalPointsSpan.classList.add('pop-animation');
+            setTimeout(() => totalPointsSpan.classList.remove('pop-animation'), 300);
+        }
+
+        // ---------- RENDER IMAGE GRID ----------
+        function renderImageGrid() {
+            if (!imageHistoryGrid) return;
+            if (userImages.length === 0) {
+                imageHistoryGrid.innerHTML = '<div class="glass-card" style="padding:2rem; text-align:center;">Hali rasm yuklanmagan</div>';
+                return;
+            }
+            let html = '';
+            userImages.slice().reverse().forEach((img, idx) => {  // yangilari tepada
+                html += `<div class="image-card">
+                    <img src="${img.base64}" alt="tabiat rasmi" loading="lazy">
+                    <div class="image-details">
+                        <p>📅 ${img.date || 'no date'}</p>
+                        <p>📍 ${img.lat || '?'}, ${img.lon || '?'}</p>
+                        <p><span class="badge-points">+${img.points || 0} ball</span></p>
+                    </div>
+                </div>`;
+            });
+            imageHistoryGrid.innerHTML = html;
+        }
+
+        // ---------- LOGIN ----------
+        saveLoginBtn.addEventListener('click', () => {
+            const val = loginNameInput.value.trim();
+            if (val) currentUser = val;
+            else currentUser = "EcoWarrior";
+            saveAll();
+            refreshUI();
+        });
+
+        // ---------- PAGE NAVIGATION + hamburger close ----------
+        function showPage(pageId) {
+            dashboardPage.classList.remove('active-page');
+            profilePage.classList.remove('active-page');
+            uploadPage.classList.remove('active-page');
+            if (pageId === 'dashboard') dashboardPage.classList.add('active-page');
+            if (pageId === 'profile') profilePage.classList.add('active-page');
+            if (pageId === 'upload') uploadPage.classList.add('active-page');
+
+            navLinks.forEach(link => link.classList.remove('active'));
+            const activeLink = document.querySelector(`.nav-link[data-page="${pageId}"]`);
+            if (activeLink) activeLink.classList.add('active');
+
+            // yuklash sahifasida geolokatsiyani yangilab turish
+            if (pageId === 'upload') fetchLocationAndShow();
+
+            // mobil menyuni yopish va hamburger holatini tiklash
+            navMenu.classList.remove('open');
+            hamburgerBtn.classList.remove('open');
+        }
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const page = link.getAttribute('data-page');
+                showPage(page);
+            });
+        });
+
+        // Hamburger toggle yaxshilangan
+        hamburgerBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            navMenu.classList.toggle('open');
+            hamburgerBtn.classList.toggle('open');
+        });
+
+        // Tashqariga bosilganda menyuni yopish
+        document.addEventListener('click', function(e) {
+            if (!navMenu.contains(e.target) && !hamburgerBtn.contains(e.target)) {
+                navMenu.classList.remove('open');
+                hamburgerBtn.classList.remove('open');
+            }
+        });
+
+        // ---------- IMAGE UPLOAD ----------
+        imageUpload.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                previewContainer.innerHTML = `<img src="${ev.target.result}" alt="preview">`;
+                previewContainer.style.display = 'block';
+            };
+            reader.readAsDataURL(file);
+        });
+
+        confirmUploadBtn.addEventListener('click', function() {
+            if (!imageUpload.files || !imageUpload.files[0]) {
+                uploadStatus.innerText = '❗ Avval rasm tanlang';
+                return;
+            }
+            if (!currentLocation.lat || !currentLocation.lon) {
+                uploadStatus.innerText = '❗ Joylashuv aniqlanmadi. Iltimos qayta urinib kuting yoki ruxsat bering.';
+                fetchLocationAndShow();
+                return;
+            }
+
+            const file = imageUpload.files[0];
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                const base64 = ev.target.result;
+                // random 10 yoki 20 ball
+                const earnedPoints = Math.random() < 0.5 ? 10 : 20;
+                userPoints += earnedPoints;
+                const newEntry = {
+                    base64: base64,
+                    date: new Date().toLocaleDateString('uz-UZ'),
+                    lat: currentLocation.lat,
+                    lon: currentLocation.lon,
+                    points: earnedPoints
+                };
+                userImages.push(newEntry);
+                saveAll();
+                refreshUI();
+                animatePoints();
+                uploadStatus.innerText = `✅ Rasm yuklandi! +${earnedPoints} ball.`;
+                imageUpload.value = '';      // tozalash
+                previewContainer.style.display = 'none';
+            };
+            reader.readAsDataURL(file);
+        });
+
+        // ---------- INIT ----------
+        loadStorage();
+        applyTheme();
+
+        // agar userImages xato bo‘lmasa
+        if (!Array.isArray(userImages)) userImages = [];
+        refreshUI();
+
+        // geoni bir marta tekshir (dashboardda)
+        fetchLocationAndShow();
+
+        // Inputga default qiymat
+        loginNameInput.value = currentUser;
+    })();
+</script>
+</body>
+</html>
